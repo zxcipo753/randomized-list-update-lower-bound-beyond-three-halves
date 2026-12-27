@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using this verifier."
+type: software
+title: "A lower bound above 3/2 for randomized online list update in the full-cost model"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+repository-code: "https://github.com/zxcipo753/randomized-list-update-lower-bound-beyond-three-halves"
+version: "1.0.0"
+date-released: "2026-12-28"
+keywords:
+  - list update
+  - randomized online algorithms
+  - competitive analysis
+  - lower bounds

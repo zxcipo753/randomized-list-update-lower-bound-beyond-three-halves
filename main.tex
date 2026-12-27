@@ -1,0 +1,622 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.05in,vmargin=0.97in,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={A lower bound above 3/2 for randomized online list update in the full-cost model},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfsubject={Competitive analysis against an oblivious adversary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\on}{\mathrm{on}}
+\newcommand{\off}{\mathrm{off}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\pairs}[1]{\tbinom{#1}{2}}
+\newcommand{\ratio}{\frac{21122753271190593330782447}{14081713452060972057719641}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\title{\vspace{-1.4em}A lower bound above $3/2$ for randomized online\\list update in the full-cost model}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}
+\and Peiwei Wu}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.1em}
+\begin{abstract}
+We prove a lower bound of slightly more than $1.500013$ on the competitive
+ratio of randomized online list update against an oblivious adversary
+when each access costs its one-based rank. The construction uses a fixed
+list of $45$ billion items. We replace each request in a five-label game
+by a sweep through a group of items. On the last sweep of a group, an
+offline schedule can choose either internal orientation without changing
+the requests or the cost. This choice offsets the loss from pairs within
+the group. A sequence of requests to shrinking prefixes controls the
+disagreements between successive games. The improvement over $3/2$ is
+small, and the exact optimal ratio remains open.
+\end{abstract}
+
+\section{Introduction}
+
+Moving an item forward after an access makes it cheaper to find next
+time, but makes every item it passes more expensive to reach. How well
+can a randomized algorithm resolve this tradeoff? In the full-cost
+model, Boris Teia~\cite{teia} proved a lower bound of $1.5$ against an
+oblivious adversary. The \textsc{Comb} algorithm of Albers, von Stengel
+and Werchner~\cite{comb} gives an upper bound of $1.6$. We improve the
+lower endpoint by about $0.000013$.
+
+\paragraph{Model.}
+Both players start with the same permutation of $n$ fixed items.
+Each request requires immediate service. Access at position $i$ costs
+$i$, after which the accessed item may immediately move forward any
+distance for free. Either player may pay one unit per adjacent swap at
+any time, including between seeing a request and accessing its item.
+The adversary fixes the word $\sigma$ independently of the online
+player's private randomness. The player has unrestricted memory and
+computation but sees only the requests so far, with no advance notice
+of when the word ends.
+
+Let $\rho^*$ be the infimum of $r\ge 0$ for which an online family
+has, for each $n$, a finite $b_n$ such that its expected full cost
+and the offline minimum satisfy
+\begin{equation}\label{eq:competitive}
+  \E F_{\on}(\sigma)\le r\,\OPT_F(\sigma)+b_n
+\end{equation}
+for all common initial orders and finite words. The expectation is over
+the online randomness.
+
+\begin{theorem}\label{thm:main}
+In the full-cost model against an oblivious adversary,
+\[
+ \rho^*\ \ge\ \ratio\ >\ 1.500013.
+\]
+For $n=45\cdot 10^9$, no $r$ below this fraction satisfies~\eqref{eq:competitive} with finite $b_n$.
+\end{theorem}
+
+\subsection{The cost of a request}
+
+The \emph{partial cost} $P$ charges $i-1$ for an access at position $i$
+and retains the cost of all paid exchanges. It splits over unordered
+pairs. Each predecessor of the requested item contributes one unit to
+its pair with that item, and each paid swap contributes one to the
+swapped pair. For any two schedules on the same word, one online and
+one offline, $F=P+|\sigma|$ gives
+\begin{equation}\label{eq:length}
+  2F_{\on}-3F_{\off}=2P_{\on}-3P_{\off}-|\sigma|.
+\end{equation}
+Thus a partial-cost advantage over $3/2$ must cover half a unit per
+request to give a full-cost improvement.
+
+Amb\"uhl, G\"artner and von Stengel~\cite{ags} obtained a partial-cost
+lower bound of $1.50084$ from a five-item game with incomplete
+information. They identified the difficulty of extending the argument
+to long lists under full cost. A recent preprint~\cite{tree} reports a
+partial-cost bound of approximately $1.5043848$. We draw on its
+request prefixes, hidden target permutations and single pass through
+decreasing prefixes. We give the entire calculation for a different
+weighted game and prove the estimates for the selected prefixes used
+here. Neither numerical partial-cost bound enters the proof.
+
+\subsection{How the construction pays for length}
+
+Replacing a label by $m$ items makes interactions between two labels
+grow quadratically in $m$, while the number of requests grows linearly.
+The difficulty is that the pairs \emph{within} a label also grow
+quadratically. For example, a sweep requesting $a,b,c$ in order from
+the list $abc$ costs three partial units. Leaving the list alone ends
+at $abc$. Moving each item to the front on access ends at $cba$ for
+the same three units. If the offline player chooses fairly between
+these options, any online order disagrees with it on $3/2$ pairs in
+expectation. Adding this disagreement to the online cost raises the
+lower estimate from three to $9/2$, exactly $3/2$ times the offline cost.
+
+We use the disagreement count as a potential. One round starts with a
+\emph{reset} on shrinking prefixes of the offline list, followed by the
+expanded game. We analyze the game first to identify the discrepancy
+that the reset must cover. The reset leaves a loss only for pairs that
+stay together between consecutive cuts, weighted by the probability
+that their group is requested. Repeating rounds on the same list
+leaves a single bounded terminal potential.
+
+\section{A weighted game on five labels}\label{sec:game}
+
+Give labels $1,\ldots,5$ weights $w=(9,14,8,5,9)$.
+In this auxiliary partial-cost game each charge to a pair $x,y$ has
+price $w_xw_y$. Write $y<_p x$ when $y$ precedes $x$ in order $p$.
+Let $I_w(p,q)$ be the sum of the prices of pairs ordered differently
+in $p$ and $q$. This is the minimum paid cost of changing $p$ to $q$,
+since sorting by adjacent inversions crosses each such pair once.
+
+\begin{lemma}\label{lem:transition}
+The minimum cost of serving $x$ from $p$ and finishing in $q$ is
+\begin{equation}\label{eq:transition}
+ C_x(p,q)=I_w(p,q)+\sum_{\substack{y<_p x\\ y<_q x}}w_xw_y .
+\end{equation}
+This cost can be attained using only paid exchanges.
+\end{lemma}
+\begin{proof}
+An inverted pair incurs its price even if it crosses for free, since
+a free crossing requires an access from behind. Each predecessor common
+to both orders incurs its price at access or in an earlier paid crossing
+with $x$. The two sets are disjoint.
+
+Stably partition the predecessors of $x$ in $p$ into two parts, keeping
+those that precede $x$ in $q$ ahead of the rest. Pay to move $x$ past
+the second part, access it, and sort to $q$ by adjacent inversions.
+Every exchange before access has already corrected an inversion relative
+to $q$. The access charges precisely the common predecessors.
+\end{proof}
+
+Start from $p_0=12345$. Draw a word $s$ and an offline target order $t$
+from Table~\ref{tab:game}, with probability $a(s,t)/W$, where
+$W=1953000$ is the sum of the masses. The online player sees the
+letters of $s$ successively. It pays its partial cost plus the distance
+from its final order to the hidden target $t$. For instance, its response
+to the last letter of $4253$ must serve three possible stopping targets
+as well as the continuation $42534$.
+
+\begin{table}[htbp]
+\centering
+\caption{Five-label game with optimal offline costs from $12345$.}
+\label{tab:game}
+\medskip
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Word $s$ & Target $t$ & Mass $a(s,t)$ & Cost $d_s(t)$\\
+\midrule
+4     & 41235 & 799400 & 155\\
+43    & 12345 &  56770 & 339\\
+43    & 34125 &  56770 & 339\\
+425   & 51234 & 227010 & 605\\
+4253  & 13524 & 293020 & 789\\
+4253  & 21345 &  54096 & 789\\
+4253  & 23451 & 149086 & 789\\
+42534 & 23451 &  69874 & 899\\
+42534 & 24135 &  44919 & 899\\
+42534 & 41352 &  24955 & 899\\
+4254  & 24513 & 145475 & 675\\
+4254  & 45123 &  31625 & 675\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a prefix $u$, let $M(u)$ sum the masses of all rows whose words
+begin with $u$. Set $a(u,t)=0$ for absent rows. Use $\eps$ for the empty
+word. The offline minimum $d_u(q)$ and the unnormalized online value
+$V(u,p)$ for the remaining game satisfy
+\begin{align}
+ d_\eps(q)&=I_w(p_0,q),&
+ d_{ux}(q)&=\min_p\{d_u(p)+C_x(p,q)\},\label{eq:off}
+\end{align}
+\begin{equation}\label{eq:online}
+ V(u,p)=\sum_t a(u,t)I_w(p,t)
+      +\sum_{x:M(ux)>0}\min_q\{M(ux)C_x(p,q)+V(ux,q)\}.
+\end{equation}
+All order indices range over the $120$ permutations. In~\eqref{eq:online}
+the minimum comes after observing $x$ and before learning whether the
+word ends at $ux$. Conditional on the prefix, past decisions convey
+no further information about the row. The formula follows by backward
+induction, even for policies storing the entire history. Paid moves
+before the next observation can be deferred to the next response.
+At a stop they could reduce the terminal distance by at most their
+cost. A free move must be decided immediately at access.
+
+\begin{proposition}\label{prop:value}
+The mass-weighted online value $V$ and offline cost $O$ satisfy
+\begin{equation}\label{eq:values}
+ V=V(\eps,p_0)=1411755240,\qquad
+ O=\sum_{s,t}a(s,t)d_s(t)=936417440.
+\end{equation}
+In particular $2V-3O=14258160$. From an arbitrary initial order $p$,
+the expected online cost including terminal distance is at least
+$V/W-I_w(p_0,p)$.
+\end{proposition}
+\begin{proof}
+For the finite calculation, evaluate~\eqref{eq:off} forward for each
+row to obtain the last column of Table~\ref{tab:game}. Evaluate
+\eqref{eq:online} in decreasing order of prefix length on
+\[
+ \eps,\quad 4,\quad 43,\quad 42,\quad 425,\quad
+ 4253,\quad 4254,\quad 42534.
+\]
+At each child $ux$, add the vector $V(ux,\cdot)$ to each row of the
+matrix $M(ux)C_x$ and take the row minima. Adding these contributions
+to the stopping term gives the value in~\eqref{eq:values}. The exact
+integer computation is reproduced by the accompanying verifier
+(Section~\ref{sec:verification}). Finally, a policy starting at $p_0$
+can pay $I_w(p_0,p)$ once to simulate any policy starting at $p$.
+\end{proof}
+
+\section{From five labels to ordinary items}\label{sec:sweep}
+
+Fix an integer $m\ge 1$. Partition the current offline order of $45m$
+items into consecutive groups of sizes $b_x=mw_x$ for $x=1,\ldots,5$.
+The online order may interleave the groups arbitrarily. Condition on
+the entire past and the two input states, and fix the online seed.
+We may even reveal the offline input order to the online player.
+
+Draw a fresh row $(s,t)$ from Table~\ref{tab:game}. Replace each
+occurrence of $x$ by a \emph{sweep} requesting every member of group
+$x$ once, always in its order at entry to the game. The final offline
+group order is $t$. For every group occurring in $s$, independently
+choose with probability $1/2$ to reverse its internal order at the end,
+and otherwise keep it. Untouched groups retain their order. Neither
+$t$ nor any reversal bit is announced. The request word depends only
+on $s$ and the input groups.
+
+Let $N_x$ count occurrences of $x$ and $R_x$ count rows touching $x$,
+both with multiplicity given by the row masses. Thus
+\begin{align*}
+ N&=(0,1040060,749490,2269848,1040060),\\
+ R&=(0,1040060,749490,1953000,1040060).
+\end{align*}
+We use the mass-weighted length $L$, number of internal pair visits
+$J$, and number of distinct internal pairs touched $U$, given by
+\begin{equation}\label{eq:counts}
+ L=\sum_x N_x b_x,\qquad
+ J=\sum_x N_x\pairs{b_x},\qquad U=\sum_x R_x\pairs{b_x}.
+\end{equation}
+
+At any boundary, a pair is in \emph{disagreement} if the two players
+order it differently. Take boundaries after the immediate free move
+and before the next observation, assigning any deferred paid exchanges
+to the next response. At game entry let $X$ count disagreements across
+groups and $Y_x$ those internal to group $x$. Write $I_2$ for the
+total number of disagreements at the end of the game.
+
+\begin{lemma}\label{lem:expansion}
+The expanded game has mean length $L/W$. An offline schedule reaches
+the prescribed order at expected partial cost $(m^2O+J)/W$.
+For the online partial cost $P_{\rm game}$, conditional on any input,
+\begin{equation}\label{eq:game}
+ \E[P_{\rm game}+I_2]\ \ge\
+ \frac{m^2V+J+U/2}{W}-X+\sum_x(1-R_x/W)Y_x .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Offline schedule.}
+Follow a minimizing path in~\eqref{eq:off} and use the paid
+implementation of Lemma~\ref{lem:transition}. Exchanging adjacent
+groups costs $b_xb_y=m^2w_xw_y$ by adjacent item swaps. A group
+preceding $x$ at its sweep contributes the same amount to access
+costs across the two groups. Hence all charges across groups scale by
+$m^2$.
+
+Keep the internal order fixed except on the last sweep of a group
+chosen for reversal. On that sweep, move each item on access to the
+front of its own group for free. After $j$ accesses the first $j$
+members are in reverse order ahead of the untouched suffix. Each
+internal pair therefore contributes one partial unit on this sweep,
+just as on an unchanged sweep. Every sweep starts in the original
+internal order. This realizes both possible orientations at the stated
+cost, and the length follows from~\eqref{eq:counts}.
+
+\medskip\noindent
+\emph{Online charges across groups.}
+Independently choose one uniform representative from each group,
+without informing the online algorithm. For any fixed choices, simulate
+the full online algorithm as a policy in the weighted game. A letter
+$x$ tells the simulator the entire sweep, including the position of the
+unique request to the representative of $x$. Restrict the simulated
+list to its five representatives. A paid swap changes this order only
+when both items are representatives. A free move changes it only on
+access to a representative, and then moves that representative forward.
+All projected paid swaps before and after the access are legal.
+The simulator needs no information about the next letter or about
+whether the current sweep is the last.
+
+Let $p$ be the input order of the representatives. Their terminal order
+is compared with $t$ regardless of the reversal bits. By
+Proposition~\ref{prop:value}, their weighted expected charge including
+terminal distance is at least $V/W-I_w(p_0,p)$. For any particular pair
+in different groups $x,y$, the expected coefficient of each of its
+charges under the independent sampling is
+\[
+ \Pr(\text{both selected})\,w_xw_y=\frac{w_xw_y}{b_xb_y}=\frac1{m^2}.
+\]
+This also holds for both boundary disagreements. Multiplying by $m^2$
+after averaging gives the lower bound $m^2V/W-X$ on the expected
+cross-group cost plus final cross-group disagreements. The simulation
+retains the full online memory, so no assumption on how the algorithm
+uses requests outside a pair is needed.
+
+\medskip\noindent
+\emph{Online charges within groups.}
+Consider a pair requested in order $a,b$ in a sweep. If $a$ starts
+behind $b$, either a paid crossing or access to $a$ incurs a unit.
+If $a$ starts ahead, its free move cannot put it behind $b$, so
+a paid crossing or access to $b$ incurs a unit. This gives at least
+$J/W$ in expectation over disjoint sweep intervals.
+
+Conditional on the row and all online actions through the boundary,
+each touched pair disagrees with probability $1/2$. The requests have
+revealed nothing about its group's reversal bit. Linearity gives a
+further $U/(2W)$ even though pairs within a group share one bit. In an
+untouched group, only paid swaps can change the online order of a pair.
+Its charges plus final disagreement cover its initial disagreement.
+The untouched probability $1-R_x/W$ gives the last term of~\eqref{eq:game}.
+\end{proof}
+
+In mass units, internal pairs contribute $2(J+U/2)-3J=-(J-U)$ to
+twice the excess over $3/2$. Only label $4$ can repeat, so
+\begin{equation}\label{eq:repeat}
+ J-U=316848\pairs{5m}.
+\end{equation}
+With fixed orientations the same lower estimate would lose all of
+$J$. At our chosen scale this would already exceed $(2V-3O)m^2$.
+
+\section{A reset on shrinking prefixes}\label{sec:reset}
+
+The term $-X$ in~\eqref{eq:game} measures the advantage of starting a
+game with a different order. To pay for it we use a sequence of
+Teia-type blocks before the game. Taking every prefix length as
+in~\cite{tree} would require quadratically many requests. We use
+selected lengths and keep track of the pairs that these cuts never
+separate.
+
+Fix cuts $0=c_0<c_1<\cdots<c_f=n$ in the positions of the list,
+including all boundaries between the five groups to be formed after
+the reset. Call the position intervals $(c_{j-1},c_j]$ \emph{chunks}.
+Run the blocks $T_{c_{f-1}},\ldots,T_{c_1}$ in that order. At entry
+to $T_k$, record the first $k$ items of the \emph{current} offline
+order. Visit them in the recorded order, independently requesting
+each item once or three times consecutively with equal probabilities.
+On the first access of a triple the offline player moves the item to
+the front for free. It leaves singletons in place and makes no other
+moves. These actions are hidden from the online player.
+
+For a pair visited together, the earlier member is still ahead at the
+later member's first access, and the later member incurs no further
+charge on this pair. All other pairs cost zero offline. Thus the
+offline partial cost $v$ and expected length $H$ of the reset are
+\begin{equation}\label{eq:resetcost}
+ v=\sum_{j=1}^{f-1}\pairs{c_j},\qquad H=2\sum_{j=1}^{f-1}c_j .
+\end{equation}
+
+\subsection{Two-item estimates}
+
+\begin{lemma}\label{lem:pair}
+Name a pair $a,b$ in offline order at block entry. Let $d,d'$ be its
+disagreement indicators before and after the block, and $p$ its online
+partial charge. Conditional on the history at entry, we have
+\begin{alignat}{2}
+ \E[p+d']&\ge \tfrac32+d &\qquad&\text{if both are visited},\label{eq:both}\\
+ \E[p-d']&\ge d &&\text{if only $a$ is visited},\label{eq:one}\\
+ p&\ge |d'-d| &&\text{if neither is visited}.\label{eq:none}
+\end{alignat}
+\end{lemma}
+\begin{proof}
+Fix also the run lengths of all other items in the block. The coins of
+the visited members of the pair remain independent and fair. A responder
+to the projected word can simulate all outside requests in the fixed
+visit order. The first outside request after a singleton may disclose
+that the run ended. By then the free move has been made. Any change
+to the pair before its next access must be paid for. After the last projected access, changes to this
+pair via outside requests require paid crossings. Even with either sign
+on $d'$, one crossing can reduce the terminal term by at most one.
+
+With rows and columns indexed by $ab,ba$, Lemma~\ref{lem:transition}
+gives the matrices
+\[
+ C_a=\begin{pmatrix}0&1\\1&1\end{pmatrix},
+ \qquad C_b=\begin{pmatrix}1&1\\1&0\end{pmatrix}.
+\]
+For joint visits the four equally likely words are $ab,abbb,aaab,aaabbb$,
+with respective targets $ab,ba,ab,ba$. Use terminal vectors $(0,1)$ for
+$ab$ and $(1,0)$ for $ba$. In the recursion~\eqref{eq:online} with unit
+masses, the two continuations beginning with $b$ after the first $a$
+contribute $(3,1)$, and those beginning with a second $a$ contribute
+$(3,5)$. The sum is $(6,6)$, giving entry values $(6,10)$ after charging
+the first $a$. Division by four gives~\eqref{eq:both}.
+
+If only $a$ is visited, the words $a,aaa$ both end with offline order
+$ab$. The terminal vector for $-d'$ is $(0,-1)$. After the first $a$
+the stopping contribution $(0,-1)$ and continuation contribution $(0,1)$
+sum to $(0,0)$. The entry vector is $(0,2)$, giving~\eqref{eq:one}
+after division by two. With no visits a change requires a paid swap.
+\end{proof}
+
+\subsection{When to change the sign}
+
+Let $I_0$ count all disagreements at the start of the reset. At its end,
+use $X,Y_x$ as at game entry and let $Z_x$ count the disagreements
+within group $x$ whose two members occupy a common offline chunk.
+
+\begin{lemma}\label{lem:reset}
+For any input to the reset, its online partial cost $P_{\rm reset}$
+satisfies
+\begin{equation}\label{eq:reset}
+ \E\left[P_{\rm reset}+2\sum_x Z_x-X-\sum_x Y_x\right]
+ \ge \tfrac32 v+I_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Initially assign each pair potential $+d$. In the first block visiting
+exactly one of its members, switch the sign so the output potential is
+$-d'$. Keep the negative sign thereafter. The set visited in a block
+is known at its entry given the offline history. These sets are nested
+because a block only permutes its own prefix.
+
+While both members are visited the sign is positive, so
+\eqref{eq:both} gives expected cost plus potential change at least
+$3/2$. In the switching block~\eqref{eq:one} gives
+$\E[p-d'-d]\ge 0$. In later one-member blocks it gives the weaker
+inequality $\E[p-d'+d]\ge 0$ as well. With no visits either unchanged
+sign works by~\eqref{eq:none}. Sum the conditional estimates over
+blocks and pairs. There are $v$ joint visits counted over pairs, so the expected cost
+plus potential change is at least $3v/2$.
+
+At cut $k$ the items outside the prefix are frozen, and every later
+block acts within the prefix. Thus the members of a pair lie on
+opposite sides of this cut in the final offline order exactly when
+one was visited in $T_k$. The final sign is positive precisely for
+pairs in a common chunk. Since each chunk lies inside a group, the
+final potential is $2\sum_x Z_x-X-\sum_xY_x$. This proves
+\eqref{eq:reset} without conditioning on the eventual assignment of
+items to chunks.
+\end{proof}
+
+\section{Full cost and repetition}\label{sec:proof}
+
+\subsection{One round}
+
+Run the reset and then sample the expanded game independently given
+the resulting offline order. Put $r_x=R_x/W$ and define
+\[
+ D=\sum_x R_x\sum_{C\text{ a chunk in group }x}\pairs{|C|}.
+\]
+Although the identities in a chunk are random, its size and its group
+index are fixed. Subtract the final reset potential in~\eqref{eq:reset}
+from the input correction in~\eqref{eq:game}. The terms involving $X$
+cancel. The remaining expression is
+\begin{align*}
+ \sum_x\big[(2-r_x)Y_x-2Z_x\big]
+ &=\sum_x\big[(2-r_x)(Y_x-Z_x)-r_xZ_x\big]\\
+ &\ge -\sum_x r_x Z_x\ \ge\ -D/W .
+\end{align*}
+Here $Y_x\ge Z_x$ and each chunk contains at most $\pairs{|C|}$
+disagreements. In particular, group $1$ incurs no loss because $R_1=0$.
+
+Write $F_{\off}$ for the full cost of our comparator in one round.
+Taking conditional expectations first over the game and then over the
+reset, and adding the mean length $H+L/W$ to both costs, gives
+\begin{align}
+ W\,\E F_{\off}
+ &= B := m^2O+J+L+W(v+H),\label{eq:B}\\
+ W\,\E[F_{\on}+I_2-I_0]
+ &\ge A := m^2V+J+U/2+L+W(3v/2+H)-D.\label{eq:A}
+\end{align}
+These bounds hold for every history at the start of the round.
+For $G=A-3B/2$ they yield
+\begin{equation}\label{eq:G}
+ 2G=(2V-3O)m^2-(J-U)-L-WH-2D .
+\end{equation}
+The negative length term $-L-WH$ is exactly the correction
+in~\eqref{eq:length} in mass units.
+
+\subsection{A choice of cuts}
+
+Finer cuts reduce $D$ but require extra blocks. In particular, each
+new cut at position $k$ adds $2k$ to $H$ and $\pairs{k}$ to $v$.
+We use wider chunks at larger positions within each group. Set
+\[
+ m=10^9,\qquad (h_1,h_2,h_3,h_4,h_5)=(1,190,51,41,45),
+\]
+where $h_x$ is the number of chunks in group $x$. Use the entire first
+group as one chunk. In every other group, let $a$ and $b=a+b_x$ be
+its left and right boundaries. For $h=h_x$ choose right endpoints
+\begin{equation}\label{eq:cut}
+ q_j=\left\lfloor (a^{h-j}b^j)^{1/h}\right\rfloor,\qquad
+ 1\le j\le h .
+\end{equation}
+Equivalently, $q_j^h\le a^{h-j}b^j<(q_j+1)^h$. The endpoints increase
+strictly and the last is $b$. There are $328$ chunks and $327$ reset
+blocks. Evaluating~\eqref{eq:counts} and~\eqref{eq:resetcost} and
+summing over the chunks gives
+\begin{align*}
+ L&=41266540m, & 2J&=392810180m^2-L,\\
+ H&=14739617437610, & v&=100364140179235280431348,\\
+ && D&=2585462198632943332038000 .
+\end{align*}
+Using~\eqref{eq:values} and~\eqref{eq:repeat} in
+\eqref{eq:B}--\eqref{eq:G} now gives
+\begin{align*}
+ A&=295718545796668306630954258000,\\
+ B&=197143988328853608808074974000,\\
+ G&=2563303387893418841797000,\\
+ 10^6G-13B&=431539618321927292025338000>0 .
+\end{align*}
+In particular, $A/B=3/2+G/B>1.500013$.
+
+\subsection{Oblivious repetition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix a positive integer $\ell$. Generate $\ell$ rounds on the same
+$n=45\cdot10^9$ items, taking the comparator's final order in one
+round as its input to the next. The generator needs only its own
+random choices and the common initial order. It can generate the
+entire word before the online algorithm starts. Several hidden
+histories may generate the same word. Each supplies a feasible offline
+schedule for that word, so its cost bounds $\OPT_F$ from above
+pointwise.
+
+Fix the online random seed. Apply~\eqref{eq:A} conditionally at each
+round and sum. The initial disagreement is zero, each intermediate
+count cancels, and the final count is at most $\pairs{n}$. Averaging
+also over the seed and using~\eqref{eq:B} gives, for the whole word,
+\[
+ \E F_{\on}\ge \ell A/W-\pairs{n},
+ \qquad \E\OPT_F\le \ell B/W .
+\]
+If~\eqref{eq:competitive} held for $0\le r<A/B$, averaging it over the
+oblivious word distribution would imply
+\[
+ \ell(A-rB)/W\le b_n+\pairs{n}
+\]
+for every $\ell$ at this fixed $n$. The left side is unbounded.
+Reducing $A/B$ to lowest terms gives the fraction in the theorem.
+\end{proof}
+
+\section{Scope of the computation}\label{sec:verification}
+
+The accompanying \texttt{verify.py} uses integers and exact rational
+arithmetic. Its finite computations in the proof are the five-label
+game and the evaluation of the chosen parameters. Specifically,
+\texttt{macro} computes the twelve offline costs, the online root
+vector, the counts $N,R$ and the arbitrary-start inequalities.
+It checks all $5\cdot120^2$ transitions by minimizing over the order
+at access, the free insertion and the paid distance to the final order,
+then repeats the minimization with free moves disabled.
+A second recursion, \texttt{check\_bellman}, uses shortest paths on the
+adjacent-transposition graph and compares the root values for all
+$120$ starting orders.
+
+The routine \texttt{certificate} checks consecutive powers for every
+floor in~\eqref{eq:cut}, verifies the cuts and totals, forms $A,B$
+separately and checks~\eqref{eq:G} and the strict decimal comparison.
+
+The verifier also tests what happens when the online player receives
+extra information. Revealing the entire row at the outset drops the
+weighted value from $V$ to $O$. In two four-item examples, fixing
+the terminal orientations in advance lowers the value from an aligned
+start. The reset tests cover both initial pair orders and all eight
+choices of cuts on four items. These small examples serve as checks on
+the argument. The projection, conditional expectations and repetition
+for arbitrary online policies are proved analytically.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{comb}
+Susanne Albers, Bernhard von Stengel, and Ralph Werchner.
+\href{https://doi.org/10.1016/0020-0190(95)00142-Y}{A combined BIT and
+\mbox{TIMESTAMP} algorithm for the list update problem}.
+\emph{Information Processing Letters} \textbf{56}(3), 135--139, 1995.
+
+\bibitem{ags}
+Christoph Amb\"uhl, Bernd G\"artner, and Bernhard von Stengel.
+\href{https://doi.org/10.1016/S0304-3975(00)00257-7}{A new lower bound
+for the list update problem in the partial cost model}.
+\emph{Theoretical Computer Science} \textbf{268}(1), 3--16, 2001.
+
+\bibitem{tree}
+\emph{A lower bound of 1.5043 for randomized list update in the partial
+cost model}. Public preprint, December 2026.
+\url{https://github.com/cobybAI/list-update-lower-bound-1.5043}.
+
+\bibitem{teia}
+Boris Teia.
+\href{https://doi.org/10.1016/0020-0190(93)90150-8}{A lower bound for
+randomized list update algorithms}.
+\emph{Information Processing Letters} \textbf{47}(1), 5--9, 1993.
+\end{thebibliography}
+\end{document}
