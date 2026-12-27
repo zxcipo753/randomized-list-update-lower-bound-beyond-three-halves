@@ -3,7 +3,7 @@
 **Qian Peng** (corresponding author, [email](mailto:qianpeng@student.unimelb.edu.au), [ORCID](https://orcid.org/0009-0009-2486-2485)) and **Peiwei Wu** ([ORCID](https://orcid.org/0009-0008-3096-1669))  
 December 28, 2026
 
-[Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Exact verifier](verify.py)
+[Version DOI](https://doi.org/10.5281/zenodo.25694206) · [Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Exact verifier](verify.py)
 
 For randomized online list update against an oblivious adversary, we prove
 
@@ -39,7 +39,7 @@ The small examples test the general argument. The proof of the projection, hidde
 
 ## Check the package and build the paper
 
-Check the six distributed files against the manifest before recompiling. A local PDF build may have different metadata.
+Check the distributed files against the manifest before recompiling. A local PDF build may have different metadata.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
@@ -52,3 +52,7 @@ The source includes its bibliography. Run Tectonic in the directory containing t
 ```
 
 [Citation metadata](CITATION.cff) identifies the accompanying software. The [deposit metadata](.zenodo.json) describes the preprint.
+
+## Lean 4 formalization
+
+The companion archive `list-update-lb-lean4-v101.tar.gz` provides an end-to-end Lean 4 formalization of all six numbered results without custom axioms.

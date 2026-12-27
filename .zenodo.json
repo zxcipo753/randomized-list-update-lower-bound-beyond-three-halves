@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "language": "eng",
   "creators": [
     {
@@ -15,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>For randomized online list update in the full-cost model against an oblivious adversary, we prove that the optimal competitive ratio is at least 21122753271190593330782447 / 14081713452060972057719641, which exceeds 1.500013. The construction uses a fixed list of 45 billion items and allows an additive constant depending on the list size.</p><p>We expand a weighted five-label request game into sweeps of ordinary items. An offline schedule can choose the final internal orientation of each requested group without changing the requests or the cost. A signed disagreement potential on shrinking prefixes controls the cost of repeating the game. The improvement over 3/2 is small. COMB gives an upper bound of 1.6, and the exact optimal ratio remains open.</p>",
+  "description": "<p>For randomized online list update in the full-cost model against an oblivious adversary, we prove that the optimal competitive ratio is at least 21122753271190593330782447 / 14081713452060972057719641, which exceeds 1.500013. The construction uses a fixed list of 45 billion items and allows an additive constant depending on the list size.</p><p>We expand a weighted five-label request game into sweeps of ordinary items. An offline schedule can choose the final internal orientation of each requested group without changing the requests or the cost. A signed disagreement potential on shrinking prefixes controls the cost of repeating the game. The improvement over 3/2 is small. COMB gives an upper bound of 1.6, and the exact optimal ratio remains open.</p> Version 1.0.1 adds explicit comparison to the December 3, 2026 YWGS full-cost bound (~1.50001105 with announced phase boundaries) and attaches an end-to-end Lean 4 formalization archive (list-update-lb-lean4-v101.tar.gz) verifying all six numbered results without custom axioms.",
   "keywords": [
     "list update",
     "randomized online algorithms",

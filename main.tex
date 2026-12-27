@@ -20,7 +20,7 @@
 \widowpenalty=10000
 \raggedbottom
 \title{\vspace{-1.4em}A lower bound above $3/2$ for randomized online\\list update in the full-cost model}
-\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}
+\author{Qian Peng\thanks{Corresponding author. Email: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
 \and Peiwei Wu}
 \date{December 28, 2026}
 
@@ -46,9 +46,13 @@ Moving an item forward after an access makes it cheaper to find next
 time, but makes every item it passes more expensive to reach. How well
 can a randomized algorithm resolve this tradeoff? In the full-cost
 model, Boris Teia~\cite{teia} proved a lower bound of $1.5$ against an
-oblivious adversary. The \textsc{Comb} algorithm of Albers, von Stengel
-and Werchner~\cite{comb} gives an upper bound of $1.6$. We improve the
-lower endpoint by about $0.000013$.
+oblivious adversary, and a December~2026 preprint~\cite{ywgs} obtained
+$3/2 + 1650/149308321 \approx 1.50001105$ with phase boundaries announced
+in advance. The \textsc{Comb} algorithm of Albers, von Stengel
+and Werchner~\cite{comb} gives an upper bound of $1.6$. Without any
+advance horizon or phase-boundary announcements, we raise the lower
+endpoint to slightly above $1.500013$ (an improvement of about
+$0.00000195$ over~\cite{ywgs} and $0.000013$ over~$3/2$).
 
 \paragraph{Model.}
 Both players start with the same permutation of $n$ fixed items.
@@ -591,8 +595,11 @@ choices of cuts on four items. These small examples serve as checks on
 the argument. The projection, conditional expectations and repetition
 for arbitrary online policies are proved analytically.
 
+\section*{Formalization}
+A companion Lean~4 archive (\texttt{list-update-lb-lean4-v101.tar.gz}) accompanies this preprint and provides an end-to-end machine-checked formalization of all six numbered results establishing the full-cost randomized lower bound above $1.500013$ without advance horizon announcements or custom axioms beyond Lean's standard logical foundations; see \texttt{README.md} and \texttt{SCOPE.md} inside the archive for exact statement mappings.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{9}
 \raggedright
@@ -618,5 +625,11 @@ Boris Teia.
 \href{https://doi.org/10.1016/0020-0190(93)90150-8}{A lower bound for
 randomized list update algorithms}.
 \emph{Information Processing Letters} \textbf{47}(1), 5--9, 1993.
+
+\bibitem{ywgs}
+YWGS repository.
+\emph{A randomized list-update lower bound above $3/2$ in the full cost model}.
+Preprint, 3 December 2026.
+\url{https://github.com/YWGS/list-update-lower-bound}.
 \end{thebibliography}
 \end{document}
