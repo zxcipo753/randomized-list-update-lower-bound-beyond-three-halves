@@ -1,0 +1,19 @@
+{
+  "challenge_module": "UpdateChallenge",
+  "solution_module": "UpdateSolution",
+  "theorem_names": [
+    "Update.main_bound",
+    "Update.fixed_size",
+    "Update.optimum",
+    "Update.transition",
+    "Update.swap_price",
+    "Update.rank_one",
+    "Update.Online.normal",
+    "Update.two_competitive"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

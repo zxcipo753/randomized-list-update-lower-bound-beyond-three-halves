@@ -1,0 +1,175 @@
+version: v0.4
+
+project:
+  name: "A lower bound above 3/2 for randomized online list update in the full-cost model"
+  description: >-
+    For randomized online list update against an oblivious adversary, the
+    infimum of full-cost competitive ratios is at least
+    21122753271190593330782447/14081713452060972057719641 > 1.500013.
+    The algorithm has no lookahead or advance notice of the horizon or
+    phase boundaries. At 45,000,000,000 items every smaller nonnegative
+    ratio fails even with a finite size-dependent additive constant.
+    A weighted five-label game, expanded into sweeps and repeated after
+    resets on shrinking prefixes, accounts for the unit charge per request
+    beyond partial cost. The formalization also gives the minimum weighted
+    partial cost of a response, relates it to legal online play, proves that the
+    offline minimum is attained and establishes feasibility of ratio two.
+  authors:
+    - name: "Qian Peng"
+      orcid: "0009-0009-2486-2485"
+    - name: "Peiwei Wu"
+  responsible_maintainers: ["Qian Peng"]
+  license: MIT
+
+classification:
+  arxiv: [cs.DS]
+  msc2020: [68W27, 68P05]
+
+sources:
+  - type: paper
+    id: "doi:10.5281/zenodo.25696156"
+    title: "A lower bound above 3/2 for randomized online list update in the full-cost model"
+    authors: ["Qian Peng", "Peiwei Wu"]
+    location: "Zenodo v1.0.1, 2026-12-28, §§1–5, Theorem 1, Lemma 2, Proposition 3 and Lemmas 4–6"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The version record belongs to concept DOI 10.5281/zenodo.25694205.
+      Comparator selects Theorem 1, the transition formula of Lemma 2
+      generalized to finite item types and nonnegative real weights,
+      two cost identities, offline attainment, online normalization and
+      feasibility of ratio two. Proposition 3 and Lemmas 4–6 are in the
+      proof library. Section 6 describes a separate arithmetic verifier
+      and experiments. The Zenodo record lists CC BY 4.0 for the deposit.
+      The MIT declaration above concerns this repository snapshot.
+  - type: paper
+    id: "https://github.com/cobybAI/list-update-lower-bound-1.5043"
+    title: "A Lower Bound of 1.5043 for Randomized List Update in the Partial Cost Model"
+    location: "cobybAI repository, main.tex at a56ead8aeac60d38f4e0c2a32bc586ef15b3a5c8, December 2026"
+    relationship: adapts
+    note: >-
+      The byline credits two AI systems. Peng and Wu §§1.1 and 4 credit
+      this preprint for the prefix tree, hidden targets and pass through
+      decreasing prefixes. Their weighted game, selected cuts and full-cost
+      estimates change the construction.
+      The partial-cost numerical lower bound is unused.
+  - type: paper
+    id: "doi:10.1016/0020-0190(93)90150-8"
+    title: "A lower bound for randomized list update algorithms"
+    authors: ["Boris Teia"]
+    location: "Information Processing Letters 47(1), 5–9 (1993)"
+    relationship: adapts
+    note: >-
+      The 3/2 benchmark is historical. Peng and Wu §4 adapt Teia-type
+      blocks to selected shrinking prefixes. The library proves the pair
+      estimates for the reset with fresh singleton or triple requests.
+  - type: paper
+    id: "doi:10.1145/2786.2793"
+    title: "Amortized efficiency of list update and paging rules"
+    authors: ["Daniel D. Sleator", "Robert E. Tarjan"]
+    location: "Communications of the ACM 28(2), 202–208 (1985)"
+    relationship: adapts
+    note: >-
+      The classical move-to-front guarantee is specialized to the prefix
+      model here. Update.mtf_pair, Update.mtf_bound and Update.mtf_full
+      give a direct pairwise proof of the factor two used for nonemptiness.
+      The project makes no claim about paging.
+  - type: paper
+    id: "https://github.com/YWGS/list-update-lower-bound"
+    title: "A randomized list-update lower bound above 3/2 in the full cost model"
+    location: "YWGS, full_cost_amplification.tex at 5259182f656e8536eedabf7f345671c414820b86, 2026-12-03, Theorem 1"
+    relationship: background
+    note: >-
+      The YWGS full-cost bound 3/2 + 1650/149308321 applies even when the
+      horizon and phase boundaries are announced in advance. In the common
+      setting without announcements, the Peng–Wu fraction is larger by
+      about 0.00000195123. Its proof uses no YWGS inequality and gives no
+      bound of this strength for algorithms receiving those announcements.
+  - type: paper
+    id: "doi:10.1016/S0304-3975(00)00257-7"
+    title: "A new lower bound for the list update problem in the partial cost model"
+    authors: ["Christoph Ambühl", "Bernd Gärtner", "Bernhard von Stengel"]
+    location: "Theoretical Computer Science 268(1), 3–16 (2001)"
+    relationship: background
+    note: >-
+      Peng and Wu §1.1 discuss this earlier partial-cost game and the
+      difficulty of paying for word length. Its numerical result is unused.
+  - type: paper
+    id: "doi:10.1016/0020-0190(95)00142-Y"
+    title: "A combined BIT and TIMESTAMP algorithm for the list update problem"
+    authors: ["Susanne Albers", "Bernhard von Stengel", "Ralph Werchner"]
+    location: "Information Processing Letters 56(3), 135–139 (1995)"
+    relationship: background
+    note: >-
+      Section 1 cites COMB's upper bound of 1.6 for context. The Lean
+      nonemptiness argument uses move-to-front and proves ratio two.
+
+related_formalizations:
+  - id: "https://zenodo.org/records/25696156/files/list-update-lb-lean4-v101.tar.gz"
+    relationship: builds-on
+    note: >-
+      The authors' v1.0.1 companion archive supplies Update.lean and the
+      23 modules under Update unchanged. This repository retains the
+      toolchain and dependency manifest, adds an isolated Challenge and a
+      public Solution import, and configures the build and comparison.
+  - id: "https://github.com/cobybAI/list-update-lower-bound-1.5043"
+    relationship: independent
+    note: >-
+      That repository reports Lean checks of finite partial-cost computations.
+      The mathematical construction influences this work as described above.
+      The present proof uses its own certificates and imports no code from it.
+
+scope:
+  model: >-
+    Both players start in the same order. Either can pay one per adjacent
+    swap before access, including after seeing the request, or after the
+    immediate free move. Access costs the one-based rank at access time.
+    Only the requested item may move forward for free immediately afterwards.
+    The non-adaptive (oblivious) adversary fixes the finite word independently
+    of the private seed. The offline player knows the word. Given the
+    initial order, each online response uses only the seed and the observed
+    prefix including the current request, with no lookahead, advance
+    horizon notice, phase signal or stopping flag. Full cost must be
+    integrable for each fixed word.
+  quantifiers: >-
+    For fixed r and n, CompetitiveAt requires a single real b for all
+    common initial orders p. For each p one randomized strategy must
+    satisfy E[F(s)] ≤ r OPT(p,s) + b for every finite word s. Competitive
+    also requires r ≥ 0 and the guarantee at every natural size, including
+    n = 0. Only the empty word is possible there. The empty word costs
+    zero at every size. The item and private seed types live in Lean Type.
+  exclusions: >-
+    The theorem leaves equality at the fraction and the exact optimum
+    undecided. It makes no claim for adaptive inputs or advance announcements.
+    A reported external finite LP estimate near 1.50011 is unverified,
+    absent from the v1.0.1 manuscript and excluded from the formal claims
+    and proof inputs. Novelty and priority are unknown.
+  permitted_axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "AI assistants identified in the manuscript's author contributions section"
+      notes: >-
+        The authors credit these assistants with proof exploration,
+        Lean formalization, verification scripts and manuscript drafting.
+    - method: agent
+      tool_setup: "AI assistance with repository preparation and editorial review"
+      notes: >-
+        Prepared the Challenge and Solution packaging, compared declarations
+        with the manuscript, checked finite calculations and edited the
+        README and metadata.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Qian Peng and Peiwei Wu designed the framework and proof strategy and
+    reviewed and revised the manuscript and the scope of the formalization.
+    An AI assistant checked the informal account against the sources.
+    The reported 2026-12-28 Google Colab High-RAM Linux run passed
+    lake --wfail build and the separate UpdateChallenge build. The 6-kernel
+    Comparator check with comparator.json, paranoid checking and sandboxing
+    disabled returned PASS (exit 0). The Solution had zero sorry placeholders.
+    Only propext, Quot.sound and Classical.choice were permitted.
+    This run predates the documentation edits. No independent human review,
+    Palomar submission, approval or registration is claimed.
